@@ -1,0 +1,65 @@
+[
+  {
+    "name": "Ackworth Tennis Club",
+    "location": {
+      "label": "Ackworth School, Pontefract Road, Ackworth, Pontefract WF7 7LT",
+      "lat": 53.648754,
+      "lon": -1.33478
+    },
+    "website": "https://clubspark.lta.org.uk/ackworthtennisclub"
+  },
+  {
+    "name": "Collingham & Linton Sports Association",
+    "location": {
+      "label": "Harewood Road, Collingham, Wetherby LS22 5BL",
+      "lat": 53.908101,
+      "lon": -1.413277
+    },
+    "website": "https://www.calsa.co.uk/"
+  },
+  {
+    "name": "Hermits Table Tennis Club",
+    "location": {
+      "label": "22a Kingsway, Wrose, Bradford BD2 1PN",
+      "lat": 53.82868,
+      "lon": -1.747021
+    },
+    "website": "https://www.tabletennisengland.co.uk/ping-tables/hermits-table-tennis-club/"
+  },
+  {
+    "name": "Kirkstall Abbey Tennis Club",
+    "location": {
+      "label": "Kirkstall, Leeds",
+      "lat": 53.821905,
+      "lon": -1.609958
+    },
+    "website": "https://kirkstallabbeytennisclub.co.uk/"
+  },
+  {
+    "name": "Queens Sports Club",
+    "location": {
+      "label": "Moorlands View, Halifax HX1 2XQ",
+      "lat": 53.714074,
+      "lon": -1.869114
+    },
+    "website": "https://queenssportsclub.co.uk/"
+  },
+  {
+    "name": "Rastrick Tennis Club",
+    "location": {
+      "label": "Carr Green Lane, Brighouse, HD6 3LT",
+      "lat": 53.686456,
+      "lon": -1.793083
+    },
+    "website": "https://clubspark.lta.org.uk/rastricktennisclub"
+  },
+  {
+    "name": "Sowerby Tennis & Cricket Club",
+    "location": {
+      "label": "St Peter's Avenue",
+      "lat": 53.704912,
+      "lon": -1.934813
+    },
+    "website": "https://sowerbytennisandbowlingclub.co.uk/"
+  }
+]
