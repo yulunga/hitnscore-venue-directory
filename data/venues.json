@@ -1,0 +1,10 @@
+{
+  "label":"Sample coverage",
+  "venues":[
+    {"id":"calsa","name":"Collingham & Linton Sports Association","lat":53.911,"lon":-1.413,"locality":"Collingham","country":"GB","sports":["squash","tennis"],"address":"Harewood Road, Collingham, Wetherby LS22 5BL","source":"https://www.calsa.co.uk/contact-us/","status":"active","checked":"2026-12-09","approximate":true},
+    {"id":"vanlawn","name":"Vancouver Lawn Tennis & Badminton Club","lat":49.257618,"lon":-123.142432,"locality":"Vancouver","country":"CA","sports":["tennis","badminton"],"address":"1630 West 15th Avenue, Vancouver, BC V6J 2K7","source":"https://www.vanlawn.com/CONTACT","status":"active","checked":"2026-12-09"},
+    {"id":"padel-haus","name":"Padel Haus Williamsburg","lat":40.712,"lon":-73.967,"locality":"Brooklyn","country":"US","sports":["padel"],"address":"307 Kent Avenue, Brooklyn, NY 11249","source":"https://www.padel.haus/locations/williamsburg","status":"active","checked":"2026-12-09","approximate":true},
+    {"id":"bbp-pier-2","name":"Brooklyn Bridge Park Pier 2","lat":40.6982306,"lon":-74.0003028,"locality":"Brooklyn","country":"US","sports":["pickleball"],"address":"Pier 2, Brooklyn Bridge Park, Brooklyn, NY","source":"https://brooklynbridgepark.org/things-to-do/pickleball/","status":"active","checked":"2026-12-09"},
+    {"id":"spin-flatiron","name":"SPIN New York Flatiron","lat":40.740,"lon":-73.987,"locality":"New York","country":"US","sports":["table_tennis"],"address":"48 East 23rd Street, New York, NY","source":"https://wearespin.com/location/new-york-flatiron/","status":"active","checked":"2026-12-09","approximate":true}
+  ]
+}

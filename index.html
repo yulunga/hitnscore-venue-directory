@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Around the World in 80 Balls | HitnScore</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.css">
+<link rel="stylesheet" href="./styles.css">
+<script defer src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.6.2/dist/maplibre-gl.js"></script>
+<script defer src="./app.js"></script>
+</head>
+<body>
+<header><strong>Hit<span>n</span>Score</strong><h1>Around the World in <span>80 Balls</span></h1><p id="coverage" role="status">Loading directory…</p></header>
+<main>
+<section class="map-panel" aria-label="Interactive venue globe"><div id="map"></div><div class="controls"><button id="reset">Reset globe</button> <label><input type="checkbox" id="demo"> Demo activity</label></div><p id="map-error" hidden>Globe unavailable. You can still use the directory.</p><p class="legend">🟢 Confirmed active · 🟠 Needs checking · 🔴 Closed or moved · ⚪ Unverified</p></section>
+<section class="directory" aria-label="Venue directory">
+<form id="filters"><label>Search venues or areas<input type="search" id="query" placeholder="Club, town or postcode"></label><label>Dataset<select id="region"></select></label><label>Sport<select id="sport"><option value="">All sports</option></select></label><label>Verification<select id="status"><option value="">All statuses</option></select></label><button>Search</button></form>
+<p id="count" role="status"></p><article id="detail" hidden></article><ul id="results"></ul><button id="more" hidden>Show more venues</button>
+</section>
+</main>
+<footer>Venue data and credits are linked in each listing. Imported map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</footer>
+</body>
+</html>

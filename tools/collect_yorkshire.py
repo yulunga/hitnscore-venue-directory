@@ -1,0 +1,139 @@
+#!/usr/bin/env python3
+"""Fetch bounded OpenStreetMap data and update the static directory."""
+import argparse
+import json
+import os
+
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
+
+from import_venues import SPORTS, normalise, write_json
+
+ROOT = Path(__file__).resolve().parents[1]
+WEST = ("West Yorkshire", 88079)
+YORKSHIRE = (WEST, ("South Yorkshire", 88078), ("North Yorkshire", 3123501),
+             ("East Riding of Yorkshire", 3125734))
+ENDPOINT = "https://overpass-api.de/api/interpreter"
+
+
+def fetch_area(relation_id):
+    sport_filter = "|".join(sorted(SPORTS))
+    query = f"""
+[out:json][timeout:55];
+relation({relation_id})->.boundary;
+.boundary map_to_area ->.region;
+.boundary out tags;
+.region out ids;
+nwr(area.region)["sport"~"(^|;) *({sport_filter}) *(;|$)"];
+out center;
+"""
+    request = Request(ENDPOINT, data=urlencode({"data": query}).encode(),
+                      headers={"User-Agent": "HitnScore-Yorkshire-Venue-Directory/1.0 (https://hitnscore.com)"})
+    with urlopen(request, timeout=90) as response:
+        payload = json.load(response)
+    if payload.get("remark"):
+        raise RuntimeError(f"Overpass did not complete: {payload['remark']}")
+    elements = payload["elements"]
+    area_id = relation_id + 3_600_000_000
+    if not any(item["type"] == "area" and item["id"] == area_id for item in elements):
+        raise RuntimeError(f"Boundary area unavailable for relation {relation_id}")
+    return elements
+
+
+def venue(item, area_name):
+    tags = item.get("tags", {})
+    if item["type"] not in {"node", "way", "relation"}:
+        return
+    if not (tags.get("name") or tags.get("official_name") or tags.get("operator")):
+        return
+    center = item.get("center", item)
+    if "lat" not in center or "lon" not in center:
+        return
+    record = normalise({
+        "geometry": {"type": "Point", "coordinates": [center["lon"], center["lat"]]},
+        "properties": {**tags, "@type": item["type"], "@id": item["id"]},
+    }, "GB")
+    if record:
+        leisure = tags.get("leisure")
+        record.update({
+            "region": area_name,
+            "kind": "club" if tags.get("club") == "sport" else "court" if leisure == "pitch" else "facility",
+            "approximate": item["type"] != "node",
+        })
+    return record
+
+
+def summary(label, stats, totals):
+    results = ", ".join(f"{sport.replace('_', ' ')} {count}" for sport, count in totals.items())
+    return (
+        f"### {label}\n\n"
+        f"- **Added** {stats['added']:,}\n"
+        f"- **Updated** {stats['updated']:,}\n"
+        f"- **Unchanged this run** {stats['unchanged']:,}\n"
+        f"- **Previously saved, absent from this response** {stats['retained']:,}\n"
+        f"- **Saved venue records** {stats['total']:,}\n"
+        f"- **With source address data** {stats['addressed']:,}\n"
+        f"- **Records by sport** {results}\n"
+    )
+
+
+def collect(scope):
+    areas = (WEST,) if scope == "west-yorkshire" else YORKSHIRE
+    directory = ROOT / "data"
+    destination = directory / "yorkshire.json"
+    existing = json.loads(destination.read_text()) if destination.exists() else {"venues": []}
+    stored = {record["id"]: record for record in existing["venues"]}
+    if scope == "west-yorkshire" and existing.get("scope") == "yorkshire":
+        raise RuntimeError("The full Yorkshire dataset is active. Select yorkshire for subsequent runs.")
+    received = {}
+    for index, (name, relation_id) in enumerate(areas):
+        if index:
+            time.sleep(5)
+        rows = [record for item in fetch_area(relation_id) if (record := venue(item, name))]
+        if not rows:
+            raise RuntimeError(f"No named venues returned for {name}. Retaining the last dataset.")
+        print(f"{name}: {len(rows)} matched source objects", flush=True)
+        for record in rows:
+            received.setdefault(record["id"], record)
+    stats = dict(added=0, updated=0, unchanged=0, retained=len(stored.keys() - received.keys()))
+    for venue_id, record in received.items():
+        old = stored.get(venue_id)
+        merged = {**(old or {}), **record}
+        if old:
+            merged["status"] = old["status"]
+            if not record["address"] and old.get("address"):
+                merged["address"] = old["address"]
+        if not old:
+            stats["added"] += 1
+            merged["firstSeen"] = datetime.now(timezone.utc).date().isoformat()
+        elif old != merged:
+            stats["updated"] += 1
+        else:
+            stats["unchanged"] += 1
+        stored[venue_id] = merged
+    records = sorted(stored.values(), key=lambda row: (row["name"].casefold(), row["id"]))
+    stats.update(total=len(records), addressed=sum(bool(row.get("address")) for row in records))
+    label = "West Yorkshire - OpenStreetMap" if scope == "west-yorkshire" else "Yorkshire - OpenStreetMap"
+    manifest = json.loads((directory / "manifest.json").read_text())
+    entries = [d for d in manifest["datasets"] if d["file"] != destination.name]
+    write_json(destination, {"label": label, "scope": scope, "venues": records})
+    write_json(directory / "manifest.json", {"datasets": [{"label": label, "file": destination.name}, *entries]})
+    return summary(label, stats, {sport: sum(sport in row["sports"] for row in records) for sport in sorted(SPORTS)})
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("scope", choices=("west-yorkshire", "yorkshire"))
+    report = collect(parser.parse_args().scope)
+    print(report)
+    Path(os.environ.get("VENUE_RUN_REPORT", "venue-run.md")).write_text(report, encoding="utf-8")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
+            output.write(report)
+
+
+if __name__ == "__main__":
+    main()
