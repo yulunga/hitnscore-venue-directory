@@ -95,6 +95,47 @@ def summary(label, stats, totals):
     )
 
 
+def add_published_venues(directory, received, stored):
+    evidence = json.loads((directory / "west-yorkshire-sources.json").read_text())
+    postcodes = sorted({row["postcode"] for row in evidence if row["id"] not in stored and row["id"] not in received})
+    locations = {}
+    if postcodes:
+        request = Request(
+            "https://api.postcodes.io/postcodes",
+            data=json.dumps({"postcodes": postcodes}).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with urlopen(request, timeout=20) as response:
+                results = json.load(response)["result"]
+            locations = {row["query"]: row["result"] for row in results if row["result"]}
+        except (OSError, ValueError, KeyError) as error:
+            print(f"Postcode lookup unavailable: {error}", flush=True)
+    applied = 0
+    for row in evidence:
+        venue_id = row["id"]
+        current = received.get(venue_id) or stored.get(venue_id)
+        if current:
+            record = dict(current)
+        elif location := locations.get(row["postcode"]):
+            record = {
+                "id": venue_id, "name": row["name"], "lat": location["latitude"],
+                "lon": location["longitude"], "locality": row["locality"], "country": "GB",
+                "region": "West Yorkshire", "status": "unverified", "approximate": True,
+                "coordinateSource": "https://postcodes.io/", "kind": row["kind"],
+                "source": row["source"], "sports": [],
+            }
+        else:
+            continue
+        record["sports"] = sorted(set(record["sports"]) | set(row["sports"]))
+        record["address"] = row["address"]
+        record["addressSource"] = row["source"]
+        record["sportSource"] = row["source"]
+        received[venue_id] = record
+        applied += 1
+    return applied, len(evidence) - applied
+
+
 def collect(scope):
     areas = (WEST,) if scope == "west-yorkshire" else YORKSHIRE
     directory = ROOT / "data"
@@ -104,15 +145,25 @@ def collect(scope):
     if scope == "west-yorkshire" and existing.get("scope") == "yorkshire":
         raise RuntimeError("The full Yorkshire dataset is active. Select yorkshire for subsequent runs.")
     received = {}
+    failures = []
     for index, (name, relation_id) in enumerate(areas):
         if index:
             time.sleep(5)
-        rows = [record for item in fetch_area(relation_id) if (record := venue(item, name))]
-        if not rows:
-            raise RuntimeError(f"No named venues returned for {name}. Retaining the last dataset.")
+        try:
+            rows = [record for item in fetch_area(relation_id) if (record := venue(item, name))]
+            if not rows:
+                raise RuntimeError("No named venues returned")
+        except (OSError, RuntimeError, ValueError) as error:
+            failures.append(name)
+            print(f"{name}: collection unavailable, keeping saved records. {error}", flush=True)
+            continue
         print(f"{name}: {len(rows)} matched source objects", flush=True)
         for record in rows:
             received.setdefault(record["id"], record)
+    osm_count = len(received)
+    applied, pending = add_published_venues(directory, received, stored)
+    if not received:
+        raise RuntimeError("No sources returned usable records; the saved directory was preserved.")
     stats = dict(added=0, updated=0, unchanged=0, retained=len(stored.keys() - received.keys()))
     for venue_id, record in received.items():
         old = stored.get(venue_id)
@@ -131,12 +182,18 @@ def collect(scope):
         stored[venue_id] = merged
     records = sorted(stored.values(), key=lambda row: (row["name"].casefold(), row["id"]))
     stats.update(total=len(records), addressed=sum(bool(row.get("address")) for row in records))
-    label = "West Yorkshire - OpenStreetMap" if scope == "west-yorkshire" else "Yorkshire - OpenStreetMap"
+    label = "West Yorkshire - Venue Directory" if scope == "west-yorkshire" else "Yorkshire - Venue Directory"
     manifest = json.loads((directory / "manifest.json").read_text())
     entries = [d for d in manifest["datasets"] if d["file"] != destination.name]
     write_json(destination, {"label": label, "scope": scope, "venues": records})
     write_json(directory / "manifest.json", {"datasets": [{"label": label, "file": destination.name}, *entries]})
-    return summary(label, stats, {sport: sum(sport in row["sports"] for row in records) for sport in sorted(SPORTS)})
+    totals = {sport: sum(sport in row["sports"] for row in records) for sport in sorted(SPORTS)}
+    report = summary(label, stats, totals)
+    report += f"- **OpenStreetMap records returned** {osm_count}\n"
+    report += f"- **Published venue references applied** {applied}; awaiting postcode lookup {pending}\n"
+    if failures:
+        report += f"\n**Partial coverage this run.** OpenStreetMap unavailable for: {', '.join(failures)}. Saved records retained.\n"
+    return report
 
 
 def main():
