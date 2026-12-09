@@ -1,0 +1,58 @@
+[
+  {
+    "id": "hns-abbeydale-squash",
+    "name": "Abbeydale Squash & Fitness Club",
+    "locality": "Sheffield",
+    "region": "South Yorkshire",
+    "postcode": "S17 3LJ",
+    "address": "Abbeydale Road South, Dore, Sheffield S17 3LJ",
+    "source": "https://www.abbeydalesquashandfitness.co.uk/contact",
+    "discoverySource": "https://www.squashinfo.com/events/12000-mens-british-junior-u11-nationals-2026",
+    "sports": [
+      "squash"
+    ],
+    "kind": "club"
+  },
+  {
+    "id": "hns-hull-east-riding-squash",
+    "name": "Hull & East Riding Squash Club",
+    "locality": "Hull",
+    "region": "East Riding of Yorkshire",
+    "postcode": "HU5 4ED",
+    "address": "Chanterlands Avenue North, Hull HU5 4ED",
+    "source": "https://www.hersquash.co.uk/location/",
+    "discoverySource": "https://www.squashinfo.com/latest-news/5609-calmed-willstrop-carves-out-british-open-comeback",
+    "sports": [
+      "squash"
+    ],
+    "kind": "club"
+  },
+  {
+    "id": "hns-york-squash",
+    "name": "York Squash Club",
+    "locality": "York",
+    "region": "North Yorkshire",
+    "postcode": "YO30 5RE",
+    "address": "Clifton Park, Shipton Road, York YO30 5RE",
+    "source": "https://www.yorksquashclub.com/contact-us/",
+    "discoverySource": "https://squashplayer.co.uk/clubs/clubs_by_county.htm",
+    "sports": [
+      "squash"
+    ],
+    "kind": "club"
+  },
+  {
+    "id": "hns-selby-squash",
+    "name": "Selby Squash Club",
+    "locality": "Selby",
+    "region": "North Yorkshire",
+    "postcode": "YO8 4BG",
+    "address": "The Maltings, Flaxley Road, Selby YO8 4BG",
+    "source": "https://www.englandsquash.com/finder/club/selby-squash-club/790",
+    "discoverySource": "https://squashplayer.co.uk/clubs/clubs_by_county.htm",
+    "sports": [
+      "squash"
+    ],
+    "kind": "club"
+  }
+]
