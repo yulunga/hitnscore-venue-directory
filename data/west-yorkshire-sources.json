@@ -61,5 +61,43 @@
     ],
     "kind": "club",
     "source": "https://queenssportsclub.co.uk/pickleball/"
+  },
+  {
+    "kind": "club",
+    "sports": [
+      "squash"
+    ],
+    "id": "hns-wakefield-squash",
+    "name": "Wakefield Squash Club",
+    "locality": "Wakefield",
+    "postcode": "WF1 3RR",
+    "address": "College Grove Sports Ground, Eastmoor Road, Wakefield WF1 3RR",
+    "source": "https://www.wakefieldsquashclub.com/contact-us.html",
+    "discoverySource": "https://squashplayer.co.uk/clubs/clubs_by_county.htm"
+  },
+  {
+    "kind": "club",
+    "sports": [
+      "squash"
+    ],
+    "id": "hns-wilsden-squash",
+    "name": "Wilsden Squash Club",
+    "locality": "Wilsden",
+    "postcode": "BD15 0HT",
+    "address": "Townfield, Wilsden, Bradford BD15 0HT",
+    "source": "https://find-and-update.company-information.service.gov.uk/company/16751570",
+    "discoverySource": "https://squashplayer.co.uk/clubs/clubs_by_county.htm"
+  },
+  {
+    "kind": "club",
+    "sports": [
+      "squash"
+    ],
+    "id": "hns-old-crossleyans-squash",
+    "name": "Old Crossleyans Squash and Racketball Club",
+    "locality": "Halifax",
+    "postcode": "HX3 0JE",
+    "address": "Standeven House, Broomfield Avenue, Halifax HX3 0JE",
+    "source": "https://www.oldcrossleyanssquashclub.com/contact-us"
   }
 ]
