@@ -93,3 +93,62 @@ def summary(label, stats, totals):
         f"- **With source address data** {stats['addressed']:,}\n"
         f"- **Records by sport** {results}\n"
     )
+
+
+def collect(scope):
+    areas = (WEST,) if scope == "west-yorkshire" else YORKSHIRE
+    directory = ROOT / "data"
+    destination = directory / "yorkshire.json"
+    existing = json.loads(destination.read_text()) if destination.exists() else {"venues": []}
+    stored = {record["id"]: record for record in existing["venues"]}
+    if scope == "west-yorkshire" and existing.get("scope") == "yorkshire":
+        raise RuntimeError("The full Yorkshire dataset is active. Select yorkshire for subsequent runs.")
+    received = {}
+    for index, (name, relation_id) in enumerate(areas):
+        if index:
+            time.sleep(5)
+        rows = [record for item in fetch_area(relation_id) if (record := venue(item, name))]
+        if not rows:
+            raise RuntimeError(f"No named venues returned for {name}. Retaining the last dataset.")
+        print(f"{name}: {len(rows)} matched source objects", flush=True)
+        for record in rows:
+            received.setdefault(record["id"], record)
+    stats = dict(added=0, updated=0, unchanged=0, retained=len(stored.keys() - received.keys()))
+    for venue_id, record in received.items():
+        old = stored.get(venue_id)
+        merged = {**(old or {}), **record}
+        if old:
+            merged["status"] = old["status"]
+            if not record["address"] and old.get("address"):
+                merged["address"] = old["address"]
+        if not old:
+            stats["added"] += 1
+            merged["firstSeen"] = datetime.now(timezone.utc).date().isoformat()
+        elif old != merged:
+            stats["updated"] += 1
+        else:
+            stats["unchanged"] += 1
+        stored[venue_id] = merged
+    records = sorted(stored.values(), key=lambda row: (row["name"].casefold(), row["id"]))
+    stats.update(total=len(records), addressed=sum(bool(row.get("address")) for row in records))
+    label = "West Yorkshire - OpenStreetMap" if scope == "west-yorkshire" else "Yorkshire - OpenStreetMap"
+    manifest = json.loads((directory / "manifest.json").read_text())
+    entries = [d for d in manifest["datasets"] if d["file"] != destination.name]
+    write_json(destination, {"label": label, "scope": scope, "venues": records})
+    write_json(directory / "manifest.json", {"datasets": [{"label": label, "file": destination.name}, *entries]})
+    return summary(label, stats, {sport: sum(sport in row["sports"] for row in records) for sport in sorted(SPORTS)})
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("scope", choices=("west-yorkshire", "yorkshire"))
+    report = collect(parser.parse_args().scope)
+    print(report)
+    Path(os.environ.get("VENUE_RUN_REPORT", "venue-run.md")).write_text(report, encoding="utf-8")
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as output:
+            output.write(report)
+
+
+if __name__ == "__main__":
+    main()
