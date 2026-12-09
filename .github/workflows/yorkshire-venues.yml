@@ -1,0 +1,67 @@
+name: Yorkshire venue collector
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Area to collect
+        required: true
+        type: choice
+        default: west-yorkshire
+        options:
+          - west-yorkshire
+          - yorkshire
+  schedule:
+    - cron: '17 2 * * *'
+      timezone: Europe/London
+
+concurrency:
+  group: yorkshire-venue-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    if: github.event_name == 'workflow_dispatch' || vars.VENUE_NIGHTLY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      issues: write
+    env:
+      VENUE_SCOPE: ${{ inputs.scope || vars.VENUE_SCOPE || 'west-yorkshire' }}
+      VENUE_RUN_REPORT: ${{ runner.temp }}/venue-run.md
+      VENUE_PROGRESS_ISSUE: ${{ vars.VENUE_PROGRESS_ISSUE }}
+    steps:
+      - name: Check out the default branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Collect, validate and count venues
+        run: python3 tools/collect_yorkshire.py "$VENUE_SCOPE"
+      - name: Persist the directory in Git
+        run: |
+          git add data/manifest.json data/yorkshire.json
+          if git diff --cached --quiet; then
+            echo "The saved directory is already up to date."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m "Refresh Yorkshire venue directory"
+          git push origin HEAD
+      - name: Post progress on the subscribed issue
+        if: always() && vars.VENUE_PROGRESS_ISSUE != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          {
+            if [ -f "$VENUE_RUN_REPORT" ]; then
+              cat "$VENUE_RUN_REPORT"
+            else
+              printf '### Venue collection did not complete\n\n'
+            fi
+            printf '\n**Run status** %s · [View workflow run](%s)\n' "$JOB_STATUS" "$RUN_URL"
+          } > "$RUNNER_TEMP/venue-comment.md"
+          gh issue comment "$VENUE_PROGRESS_ISSUE" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/venue-comment.md"
