@@ -95,8 +95,10 @@ def summary(label, stats, totals):
     )
 
 
-def add_published_venues(directory, received, stored):
+def add_published_venues(directory, received, stored, scope):
     evidence = json.loads((directory / "west-yorkshire-sources.json").read_text())
+    if scope == "yorkshire":
+        evidence += json.loads((directory / "yorkshire-squash-sources.json").read_text())
     postcodes = sorted({row["postcode"] for row in evidence if row["id"] not in stored and row["id"] not in received})
     locations = {}
     if postcodes:
@@ -121,7 +123,7 @@ def add_published_venues(directory, received, stored):
             record = {
                 "id": venue_id, "name": row["name"], "lat": location["latitude"],
                 "lon": location["longitude"], "locality": row["locality"], "country": "GB",
-                "region": "West Yorkshire", "status": "unverified", "approximate": True,
+                "region": row.get("region", "West Yorkshire"), "status": "unverified", "approximate": True,
                 "coordinateSource": "https://postcodes.io/", "kind": row["kind"],
                 "source": row["source"], "sports": [],
             }
@@ -161,7 +163,7 @@ def collect(scope):
         for record in rows:
             received.setdefault(record["id"], record)
     osm_count = len(received)
-    applied, pending = add_published_venues(directory, received, stored)
+    applied, pending = add_published_venues(directory, received, stored, scope)
     if not received:
         raise RuntimeError("No sources returned usable records; the saved directory was preserved.")
     stats = dict(added=0, updated=0, unchanged=0, retained=len(stored.keys() - received.keys()))
