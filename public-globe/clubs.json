@@ -61,5 +61,59 @@
       "lon": -1.934813
     },
     "website": "https://sowerbytennisandbowlingclub.co.uk/"
+  },
+  {
+    "name": "Abbeydale Squash & Fitness Club",
+    "location": {
+      "label": "Sheffield S17 3LJ (approximate pin)",
+      "lat": 53.3253,
+      "lon": -1.5208
+    },
+    "website": "https://www.abbeydalesquashandfitness.co.uk/"
+  },
+  {
+    "name": "Hull & East Riding Squash Club",
+    "location": {
+      "label": "Hull HU5 4ED (approximate pin)",
+      "lat": 53.7632,
+      "lon": -0.3721
+    },
+    "website": "https://hersquash.co.uk/"
+  },
+  {
+    "name": "York Squash Club",
+    "location": {
+      "label": "York YO30 5RE (approximate pin)",
+      "lat": 53.972463,
+      "lon": -1.104083
+    },
+    "website": "https://www.yorksquashclub.com/"
+  },
+  {
+    "name": "Selby Squash Club",
+    "location": {
+      "label": "Selby YO8 4BG (approximate pin)",
+      "lat": 53.787413,
+      "lon": -1.0741
+    },
+    "website": "https://www.englandsquash.com/finder/club/selby-squash-club/790"
+  },
+  {
+    "name": "Wakefield Squash Club",
+    "location": {
+      "label": "Wakefield WF1 3RR (approximate pin)",
+      "lat": 53.689226,
+      "lon": -1.494896
+    },
+    "website": "https://www.wakefieldsquashclub.com/contact-us.html"
+  },
+  {
+    "name": "Old Crossleyans Squash and Racketball Club",
+    "location": {
+      "label": "Halifax HX3 0JE (approximate pin)",
+      "lat": 53.705482,
+      "lon": -1.872414
+    },
+    "website": "https://www.oldcrossleyanssquashclub.com/contact-us"
   }
 ]
