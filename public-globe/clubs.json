@@ -115,5 +115,41 @@
       "lon": -1.872414
     },
     "website": "https://www.oldcrossleyanssquashclub.com/contact-us"
+  },
+  {
+    "name": "Adel Squash Club",
+    "location": {
+      "label": "Leeds LS16 8DE (approximate pin)",
+      "lat": 53.8552,
+      "lon": -1.5871
+    },
+    "website": "https://adelsquashclub.com/contacts"
+  },
+  {
+    "name": "Chapel Allerton Lawn Tennis, Squash & Gym Club",
+    "location": {
+      "label": "Leeds LS7 3QX (approximate pin)",
+      "lat": 53.829296,
+      "lon": -1.541419
+    },
+    "website": "https://chapel-a.co.uk/contact-us-1"
+  },
+  {
+    "name": "Harrogate Sports & Fitness Club",
+    "location": {
+      "label": "Harrogate HG2 8PN (approximate pin)",
+      "lat": 53.985149,
+      "lon": -1.510262
+    },
+    "website": "https://www.harrogatesfc.co.uk/contact-location/"
+  },
+  {
+    "name": "Pontefract Squash & Leisure Club",
+    "location": {
+      "label": "Pontefract WF8 4PQ (approximate pin)",
+      "lat": 53.6935,
+      "lon": -1.3153
+    },
+    "website": "https://www.pontesquash.com/contact/"
   }
 ]
