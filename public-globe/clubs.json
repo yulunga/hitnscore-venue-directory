@@ -151,5 +151,23 @@
       "lon": -1.3153
     },
     "website": "https://www.pontesquash.com/contact/"
+  },
+  {
+    "name": "Harlow Hill Squash & Sports Club",
+    "location": {
+      "label": "Harrogate HG2 0DD (approximate pin)",
+      "lat": 53.981976,
+      "lon": -1.563929
+    },
+    "website": "https://www.harlowhillsquashclub.com/"
+  },
+  {
+    "name": "The Pickleball Shed",
+    "location": {
+      "label": "Sutton-on-the-Forest YO61 1ET (approximate pin)",
+      "lat": 54.059196,
+      "lon": -1.09434
+    },
+    "website": "https://thepickleballshed.co.uk/"
   }
 ]
