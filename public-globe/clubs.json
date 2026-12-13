@@ -169,5 +169,32 @@
       "lon": -1.09434
     },
     "website": "https://thepickleballshed.co.uk/"
+  },
+  {
+    "name": "Farsley Badminton Club",
+    "location": {
+      "label": "Farsley LS28 5BE (approximate pin)",
+      "lat": 53.808801,
+      "lon": -1.666839
+    },
+    "website": "https://farsleybadminton.co.uk/"
+  },
+  {
+    "name": "Wilsden Badminton Club",
+    "location": {
+      "label": "Bradford BD9 4JP (approximate pin)",
+      "lat": 53.814546,
+      "lon": -1.769823
+    },
+    "website": "https://www.wilsdenbc.co.uk/"
+  },
+  {
+    "name": "Poppleton Lawn Tennis Club",
+    "location": {
+      "label": "Upper Poppleton YO26 6JT (approximate pin)",
+      "lat": 53.98381,
+      "lon": -1.155557
+    },
+    "website": "https://clubspark.lta.org.uk/PoppletonLawnTennisClub/Contact"
   }
 ]
