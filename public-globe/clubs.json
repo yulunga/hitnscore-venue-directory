@@ -196,5 +196,23 @@
       "lon": -1.155557
     },
     "website": "https://clubspark.lta.org.uk/PoppletonLawnTennisClub/Contact"
+  },
+  {
+    "name": "Aireborough Badminton Club",
+    "location": {
+      "label": "Rawdon LS19 6LX (approximate pin)",
+      "lat": 53.857066,
+      "lon": -1.683438
+    },
+    "website": "https://abadmintonclub.wordpress.com/"
+  },
+  {
+    "name": "Horsforth Badminton Club",
+    "location": {
+      "label": "Harewood LS17 9LE (approximate pin)",
+      "lat": 53.899536,
+      "lon": -1.509808
+    },
+    "website": "https://horsforthbadmintonclub.co.uk/contact"
   }
 ]
