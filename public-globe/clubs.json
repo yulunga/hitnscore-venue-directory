@@ -214,5 +214,14 @@
       "lon": -1.509808
     },
     "website": "https://horsforthbadmintonclub.co.uk/contact"
+  },
+  {
+    "name": "York Railway Institute",
+    "location": {
+      "label": "York YO24 1AD (approximate pin)",
+      "lat": 53.956089,
+      "lon": -1.09247
+    },
+    "website": "https://yorkri.co.uk/table-tennis"
   }
 ]
