@@ -223,5 +223,23 @@
       "lon": -1.09247
     },
     "website": "https://yorkri.co.uk/table-tennis"
+  },
+  {
+    "name": "Pure Padel York",
+    "location": {
+      "label": "York YO30 4XY (approximate pin)",
+      "lat": 53.990052,
+      "lon": -1.102841
+    },
+    "website": "https://www.purepadelclubs.co.uk/padel-york/"
+  },
+  {
+    "name": "Strike Padel Bradford",
+    "location": {
+      "label": "Bradford BD7 2BR (approximate pin)",
+      "lat": 53.78419,
+      "lon": -1.78447
+    },
+    "website": "https://strikepadel.co.uk/contact/"
   }
 ]
