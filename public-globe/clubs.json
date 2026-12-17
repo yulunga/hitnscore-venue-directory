@@ -241,5 +241,23 @@
       "lon": -1.78447
     },
     "website": "https://strikepadel.co.uk/contact/"
+  },
+  {
+    "name": "Pure Padel North Leeds",
+    "location": {
+      "label": "Wike, Leeds LS17 9NH (approximate pin)",
+      "lat": 53.8699,
+      "lon": -1.4804
+    },
+    "website": "https://www.purepadelclubs.co.uk/padel-north-leeds/"
+  },
+  {
+    "name": "Slazenger Padel Leeds North",
+    "location": {
+      "label": "Leeds LS14 1PS (approximate pin)",
+      "lat": 53.831747,
+      "lon": -1.461157
+    },
+    "website": "https://www.slazengerpadelclubs.com/clubs/leeds-north/"
   }
 ]
