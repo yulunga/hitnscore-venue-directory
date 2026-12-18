@@ -259,5 +259,14 @@
       "lon": -1.461157
     },
     "website": "https://www.slazengerpadelclubs.com/clubs/leeds-north/"
+  },
+  {
+    "name": "Salus Padel",
+    "location": {
+      "label": "Bene Leisure, Wardley House, Little Horton Lane, Bradford BD5 0AG (approximate pin)",
+      "lat": 53.790333,
+      "lon": -1.756598
+    },
+    "website": "https://www.saluspadel.com/"
   }
 ]
