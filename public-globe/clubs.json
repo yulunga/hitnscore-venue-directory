@@ -268,5 +268,14 @@
       "lon": -1.756598
     },
     "website": "https://www.saluspadel.com/"
+  },
+  {
+    "name": "Spa Park Tennis and Pickleball Courts",
+    "location": {
+      "label": "Church Lane, Ripon HG4 2ES (approximate postcode pin)",
+      "lat": 54.137347,
+      "lon": -1.528535
+    },
+    "website": "https://clubspark.lta.org.uk/SpaPark/"
   }
 ]
