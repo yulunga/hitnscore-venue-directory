@@ -277,5 +277,14 @@
       "lon": -1.528535
     },
     "website": "https://clubspark.lta.org.uk/SpaPark/"
+  },
+  {
+    "name": "Valley Gardens Tennis and Pickleball Courts",
+    "location": {
+      "label": "Valley Gardens, Harrogate (approximate pin)",
+      "lat": 53.989664,
+      "lon": -1.550168
+    },
+    "website": "https://clubspark.lta.org.uk/ValleyGardens/"
   }
 ]
