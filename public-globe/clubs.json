@@ -286,5 +286,14 @@
       "lon": -1.550168
     },
     "website": "https://clubspark.lta.org.uk/ValleyGardens/"
+  },
+  {
+    "name": "Ryedale Sports Club",
+    "location": {
+      "label": "Thornton Road, Pickering YO18 7JX (approximate postcode pin)",
+      "lat": 54.238127,
+      "lon": -0.756793
+    },
+    "website": "https://www.ryedalesportsclub.org.uk/"
   }
 ]
