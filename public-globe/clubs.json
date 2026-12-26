@@ -295,5 +295,14 @@
       "lon": -0.756793
     },
     "website": "https://www.ryedalesportsclub.org.uk/"
+  },
+  {
+    "name": "Burnholme Badminton Club",
+    "location": {
+      "label": "Burnholme Sports Centre, Mossdale Avenue, York YO31 0HA (approximate postcode pin)",
+      "lat": 53.964562,
+      "lon": -1.04796
+    },
+    "website": "https://burnholmebadminton.org.uk/"
   }
 ]
