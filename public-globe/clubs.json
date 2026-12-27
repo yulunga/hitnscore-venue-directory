@@ -304,5 +304,14 @@
       "lon": -1.04796
     },
     "website": "https://burnholmebadminton.org.uk/"
+  },
+  {
+    "name": "Tadcaster 86 Badminton Club",
+    "location": {
+      "label": "Tadcaster Leisure and Wellbeing Hub, Station Road, Tadcaster LS24 9JE (approximate postcode pin)",
+      "lat": 53.884282,
+      "lon": -1.267374
+    },
+    "website": "https://www.tadcaster86badminton.co.uk/"
   }
 ]
