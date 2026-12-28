@@ -313,5 +313,14 @@
       "lon": -1.267374
     },
     "website": "https://www.tadcaster86badminton.co.uk/"
+  },
+  {
+    "name": "Garforth Badminton Club",
+    "location": {
+      "label": "John Smeaton Leisure Centre, Smeaton Approach, Leeds LS15 8TA (approximate postcode pin)",
+      "lat": 53.81339,
+      "lon": -1.433007
+    },
+    "website": "https://garforthbadminton.weebly.com/about-us.html"
   }
 ]
