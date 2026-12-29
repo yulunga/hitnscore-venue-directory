@@ -322,5 +322,23 @@
       "lon": -1.433007
     },
     "website": "https://garforthbadminton.weebly.com/about-us.html"
+  },
+  {
+    "name": "Kippax Templars Badminton Club",
+    "location": {
+      "label": "Brigshaw High School, Brigshaw Lane, Allerton Bywater WF10 2HR (approximate postcode pin)",
+      "lat": 53.757353,
+      "lon": -1.384451
+    },
+    "website": "https://www.kippaxtemplarsbadminton.co.uk/"
+  },
+  {
+    "name": "Garforth Pendas Badminton Club",
+    "location": {
+      "label": "Garforth Leisure Centre, Ninelands Lane, Garforth LS25 1NX (approximate postcode pin)",
+      "lat": 53.791452,
+      "lon": -1.375543
+    },
+    "website": "https://www.garforth-pbc.co.uk/"
   }
 ]
