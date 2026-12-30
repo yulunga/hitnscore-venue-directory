@@ -340,5 +340,14 @@
       "lon": -1.375543
     },
     "website": "https://www.garforth-pbc.co.uk/"
+  },
+  {
+    "name": "Lock Lane Sports Centre",
+    "location": {
+      "label": "Lock Lane, Castleford WF10 2JU (approximate postcode pin)",
+      "lat": 53.728997,
+      "lon": -1.350561
+    },
+    "website": "https://www.locklanesports.com/"
   }
 ]
