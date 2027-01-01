@@ -349,5 +349,23 @@
       "lon": -1.350561
     },
     "website": "https://www.locklanesports.com/"
+  },
+  {
+    "name": "Slazenger Sports & Social Club",
+    "location": {
+      "label": "Addingford, Horbury, Wakefield WF4 5BH (approximate postcode pin)",
+      "lat": 53.655327,
+      "lon": -1.557413
+    },
+    "website": "https://slazengersportsclub.co.uk/tennis/"
+  },
+  {
+    "name": "Vale Head Park Tennis Courts",
+    "location": {
+      "label": "Wakefield Road, Hemsworth, Pontefract WF9 5JA (approximate postcode pin)",
+      "lat": 53.620494,
+      "lon": -1.361252
+    },
+    "website": "https://clubspark.lta.org.uk/ValeHeadPark"
   }
 ]
