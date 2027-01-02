@@ -367,5 +367,14 @@
       "lon": -1.361252
     },
     "website": "https://clubspark.lta.org.uk/ValeHeadPark"
+  },
+  {
+    "name": "Minsthorpe Sports and Fitness Centre Tennis Courts",
+    "location": {
+      "label": "Minsthorpe Lane, South Elmsall WF9 2UJ (approximate postcode pin)",
+      "lat": 53.601817,
+      "lon": -1.292655
+    },
+    "website": "https://clubspark.lta.org.uk/MinsthorpeCommunityCollege/ContactUs"
   }
 ]
